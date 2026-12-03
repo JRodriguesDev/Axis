@@ -1,0 +1,77 @@
+name: codeQualityCheck
+
+on:
+  push:
+    branches:
+      - dev
+
+jobs:
+  unit-test:
+    name: Running Unit Test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v5.0.0
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: backend/package-lock.json
+      
+      - name: Inspect Environment and Scripts
+        run: |
+          echo "=== Node & NPM versions ==="
+          node -v
+          npm -v
+          echo "=== package.json scripts ==="
+          cat package.json
+      
+      - name: Install Dependencies
+        run: npm ci
+
+  codeql:
+    name: CodeQL Scan
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    strategy:
+      matrix: 
+        language: ['javascript-typescript']
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v5.0.0
+  
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: ${{matrix.language}}
+  
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v3
+        with:
+          category: "security"
+  
+  sonarqube:
+    name: SonarQube
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5.0.0
+        with:
+          fetch-depth: 0
+  
+      - name: SonarQube Scan
+        uses: SonarSource/sonarqube-scan-action@v6
+        env:
+          SONAR_TOKEN: ${{secrets.SONAR_TOKEN}}
+  
+      - name: SonarQube Quality Gate Check
+        uses: SonarSource/sonarqube-quality-gate-action@v1.1.0
+        env:
+          SONAR_TOKEN: ${{secrets.SONAR_TOKEN}}
