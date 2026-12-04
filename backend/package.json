@@ -7,6 +7,8 @@
   "license": "UNLICENSED",
   "type": "module",
   "scripts": {
+    "docker:build": "docker build -f ../docker/backend.dockerfile --target development -t axis-backend:dev .",
+    "docker:dev": "docker run -it --rm --name axis-backend-dev -p 3000:3000 -v .:/backend -v /backend/node_modules axis-backend:dev",
     "build": "nest build",
     "deploy": "nest deploy",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
