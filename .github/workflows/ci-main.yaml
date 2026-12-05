@@ -1,0 +1,11 @@
+name: CI Main Orchestrator
+
+on: 
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build-verify:
+    name: Build & Smoke Test
+    uses: ./.github/workflows/reusable-build.yml
