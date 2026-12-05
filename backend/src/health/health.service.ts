@@ -1,8 +1,8 @@
-import { Injectable } from "@nestjs/common";
+import { Injectable } from '@nestjs/common';
 
 @Injectable()
 export class HealthService {
-  getLiveness(): {status: string} {
-    return {status: 'ok'}
+  getLiveness(): { status: string } {
+    return { status: 'ok' };
   }
 }
