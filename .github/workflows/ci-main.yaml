@@ -4,8 +4,14 @@ on:
   pull_request:
     branches:
       - main
+  
+  workflow_dispatch:
 
 jobs:
-  build-verify:
-    name: Build & Smoke Test
-    uses: ./.github/workflows/build-projects.yaml
+  build-backend:
+    name: Build BackEnd & Smoke Test
+    uses: ./.github/workflows/backend-build.yaml
+
+  build-frontend:
+    name: Build FrontEnd & Smoke Test
+    uses: ./.github/workflows/frontend-build.yaml
