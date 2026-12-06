@@ -1,0 +1,35 @@
+name: Build FrontEnd and Smoke Test
+
+on:
+  workflow_call
+
+jobs:
+  build-and-smoke-test:
+    name: Build Distroless & Verify Health
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Build Production Distroless Image
+        run: |
+          docker build -f docker/frontend.dockerfile \
+            --target production \
+            -t axis-frontend:prod \
+            ./frontend
+
+      - name: Start Container
+        run: |
+          docker run -d --name axis-frontend-smoke -p 3000:3000 axis-frontend:prod
+          sleep 3
+      - name: Test /health
+        run: |
+          if ! curl --fail --retry 5 --retry-delay 2 --retry-connrefused http://localhost:3000; then
+            echo "=== Status do Container ==="
+            docker ps -a
+            echo "=== Logs do Container ==="
+            docker logs axis-frontend-smoke
+            docker rm -f axis-frontend-smoke
+            exit 1
+          fi
+          docker rm -f axis-smoke

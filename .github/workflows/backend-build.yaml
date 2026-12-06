@@ -1,4 +1,4 @@
-name: Reusable - Build and Smoke Test
+name: Build BackEnd and Smoke Test
 
 on:
   workflow_call:
@@ -18,16 +18,18 @@ jobs:
             -t axis-backend:prod \
             ./backend
 
-      - name: Start Container and Test /health
+      - name: Start Container 
         run: |
-          docker run -d --name axis-smoke -p 3000:3000 axis-backend:prod
+          docker run -d --name axis-backend-smoke -p 8080:8080 axis-backend:prod
           sleep 3
-          if ! curl --fail --retry 5 --retry-delay 2 --retry-connrefused http://localhost:3000/health; then
+      - name: Test /health
+        run: |
+          if ! curl --fail --retry 5 --retry-delay 2 --retry-connrefused http://localhost:8080/health; then
             echo "=== Status do Container ==="
             docker ps -a
             echo "=== Logs do Container ==="
-            docker logs axis-smoke
-            docker rm -f axis-smoke
+            docker logs axis-backend-smoke
+            docker rm -f axis-backend-smoke
             exit 1
           fi
           docker rm -f axis-smoke
