@@ -18,10 +18,16 @@ jobs:
             -t axis-backend:prod \
             ./backend
 
-      - name: Start Container
+      - name: Start Container and Test /health
         run: |
-          docker run -d --rm --name axis-smoke -p 3000:3000 axis-backend:prod
-          docker stop axis-smoke
-      - name: Test /health
-        run: |
-          curl --fail --retry 5 --retry-delay 2 --retry-connrefused http://localhost:3000/health
+          docker run -d --name axis-smoke -p 3000:3000 axis-backend:prod
+          sleep 3
+          if ! curl --fail --retry 5 --retry-delay 2 --retry-connrefused http://localhost:3000/health; then
+            echo "=== Status do Container ==="
+            docker ps -a
+            echo "=== Logs do Container ==="
+            docker logs axis-smoke
+            docker rm -f axis-smoke
+            exit 1
+          fi
+          docker rm -f axis-smoke/health
