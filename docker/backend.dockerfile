@@ -5,7 +5,7 @@ RUN npm ci
 
 FROM base AS development
 COPY . .
-EXPOSE 3000
+EXPOSE 8080
 CMD ["npm", "run", "start:dev"]
 
 FROM base AS builder
@@ -20,5 +20,5 @@ COPY --from=builder /backend/node_modules ./node_modules
 COPY --from=builder /backend/package.json ./package.json
 
 USER nonroot
-EXPOSE 3000
+EXPOSE 8080
 CMD ["dist/main.js"]

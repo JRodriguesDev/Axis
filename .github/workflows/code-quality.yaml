@@ -10,30 +10,13 @@ jobs:
   unit-test:
     name: Running Unit Test
     runs-on: ubuntu-latest
-    defaults:
-      run: 
-        working-directory: backend
     steps:
       - name: Checkout Code
         uses: actions/checkout@v5.0.0
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-          cache: 'npm'
-          cache-dependency-path: backend/package-lock.json
-
-      - name: Inspect Environment and Scripts
+      - name: Inspect Environment
         run: |
-          echo "=== Node & NPM versions ==="
-          node -v
-          npm -v
-          echo "=== package.json scripts ==="
-          cat package.json
-
-      - name: Install Dependencies
-        run: npm ci
+          ls -la --group-directories-first | awk 'NR>3 {print ($1 ~ /^d/ ? "[DIR]  " : "[FILE] ") $9}'
 
   codeql:
     name: CodeQL Scan
