@@ -1,4 +1,13 @@
-backend/dist
-backend/node_modules
-backend/*.tsbuildinfo
+*/dist
+*/node_modules
+*/*.tsbuildinfo
 .env*
+frontend/*.pem
+frontend/.DS_Store
+frontend/npm-debug.log*
+frontend/next-env.d.ts
+frontend/build
+frontend/out/
+frontend/.next/
+frontend/coverage
+frontend/cache
