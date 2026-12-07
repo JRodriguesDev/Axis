@@ -166,6 +166,9 @@ const Page = () => {
                   className="border-zinc-800 bg-zinc-950/70 pl-9 text-zinc-100 placeholder:text-zinc-600 focus-visible:border-zinc-600 focus-visible:ring-zinc-500/20"
                 />
               </div>
+              {!state.success && state.fields?.confirmPassword && (
+                <p className="text-xs text-red-400">{state.fields?.confirmPassword}</p>
+              )}
             </div>
 
             {/* Botão Submit do Kokonut UI */}
