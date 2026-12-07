@@ -1,6 +1,7 @@
 */dist
 */node_modules
 */*.tsbuildinfo
+*/.env*
 .env*
 frontend/*.pem
 frontend/.DS_Store

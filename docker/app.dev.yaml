@@ -5,6 +5,8 @@ services:
       dockerfile: ../docker/backend.dockerfile
       target: development
     container_name: axis-backend-dev
+    env_file:
+      - ../frontend/.env
     ports:
     - "8080:8080"
     volumes:

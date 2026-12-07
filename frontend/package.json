@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "docker:build": "docker build -f ../docker/frontend.dockerfile --target development -t axis-frontend:dev .",
-    "docker:dev": "docker run -it --rm --name axis-frontend-dev -p 3000:3000 -v .:/frontend -v /frontend/node_modules -v /frontend/.next -v /frontend/cache axis-frontend:dev",
+    "docker:dev": "docker run -it --rm --name axis-frontend-dev -p 3000:3000 -v .:/frontend -v /frontend/node_modules -v /frontend/.next -v /frontend/cache --env-file ./.env axis-frontend:dev",
     "format": "prettier src --write",
     "dev": "next dev",
     "build": "next build",

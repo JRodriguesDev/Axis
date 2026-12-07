@@ -2,6 +2,9 @@
 
 import { FormRegisterType, FormLoginType } from './types';
 import { loginSchema, registerSchema } from '@/schemas/auth.schema';
+import { auth } from '@/lib/betterAuth/auth';
+import { headers } from 'next/headers';
+import { redirect } from 'next/navigation';
 
 export const registerFormAction = async (
   _prevState: FormRegisterType,
@@ -28,10 +31,18 @@ export const registerFormAction = async (
     };
   }
 
-  await new Promise((r) => setTimeout(r, 1500));
-  console.log(validationFields.data);
+  const { name, email, password } = validationFields.data;
 
-  return { success: true };
+  await auth.api.signUpEmail({
+    body: {
+      name,
+      email,
+      password,
+    },
+    headers: await headers(),
+  });
+
+  redirect('/');
 };
 
 export const loginFormAction = async (
@@ -55,8 +66,15 @@ export const loginFormAction = async (
     };
   }
 
-  await new Promise((r) => setTimeout(r, 1500));
-  console.log(validationFields.data);
+  const { email, password } = validationFields.data;
 
-  return { success: true };
+  await auth.api.signInEmail({
+    body: {
+      email,
+      password,
+    },
+    headers: await headers(),
+  });
+
+  redirect('/');
 };
