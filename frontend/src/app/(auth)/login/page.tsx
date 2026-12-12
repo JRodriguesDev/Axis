@@ -21,6 +21,7 @@ import Form from 'next/form';
 import { loginFormAction } from '../actions';
 import { toast } from '@/components/ui/toast';
 import GlitchText from '@/components/kokonutui/glitch-text';
+import { createAuthClient } from 'better-auth/client';
 
 const initialState: FormLoginType = {
   success: false,
@@ -28,6 +29,14 @@ const initialState: FormLoginType = {
 
 const Page = () => {
   const [state, formAction, pending] = useActionState(loginFormAction, initialState);
+  const authClient = createAuthClient();
+
+  const signIn = async () => {
+    await authClient.signIn.social({
+      provider: 'google',
+      errorCallbackURL: '/login',
+    });
+  };
 
   useEffect(() => {
     if (state.error) toast.add({ type: 'error', description: state.error });
@@ -52,7 +61,10 @@ const Page = () => {
 
         <CardContent className="space-y-4">
           {/* Botão Google OAuth com AttractButton */}
-          <Button className="h-10 w-full border border-zinc-800 bg-zinc-950/80 text-zinc-100 hover:border-zinc-700 hover:bg-zinc-900">
+          <Button
+            onClick={signIn}
+            className="h-10 w-full border border-zinc-800 bg-zinc-950/80 text-zinc-100 hover:border-zinc-700 hover:bg-zinc-900 cursor-pointer"
+          >
             <span className="flex items-center justify-center gap-2.5 text-sm font-medium">
               <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
                 <path
@@ -147,7 +159,7 @@ const Page = () => {
                 pendingLabel="Entrando..."
                 successLabel="Bem-vindo!"
                 errorLabel="Tente novamente"
-                className="h-10 min-w-48 justify-center bg-zinc-100 font-semibold text-zinc-950 hover:bg-white"
+                className="h-10 min-w-48 justify-center bg-zinc-100 font-semibold text-zinc-950 hover:bg-white cursor-pointer"
               >
                 Entrar
               </ParticleButton>

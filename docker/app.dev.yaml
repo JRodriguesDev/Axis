@@ -1,19 +1,34 @@
 services:
-  backend:
+  axis-db-dev:
+    image: postgres:19.0-alpine3.25
+    restart: always
+    container_name: axis-db-dev
+    ports:
+      - "5432:5432"
+    env_file:
+      - ../.env
+    networks:
+      - axis-network
+    volumes:
+      - axis-db-dev:/var/lib/postgresql
+
+  axis-backend-dev:
     build:
       context: ../backend
       dockerfile: ../docker/backend.dockerfile
       target: development
     container_name: axis-backend-dev
     ports:
-    - "8080:8080"
+      - "8080:8080"
     volumes:
       - ../backend:/backend
       - /backend/node_modules
     networks:
       - axis-network
+    depends_on:
+      - axis-db-dev
 
-  frontend:
+  axis-frontend-dev:
     build:
       context: ../frontend
       dockerfile: ../docker/frontend.dockerfile
@@ -26,10 +41,15 @@ services:
       - /frontend/node_modules
       - /frontend/.next
     depends_on:
-      - backend
+      - axis-backend-dev
+      - axis-db-dev
     networks:
       - axis-network
 
 networks:
   axis-network:
     driver: bridge
+
+volumes:
+  axis-db-dev:
+    name: axis-data-dev

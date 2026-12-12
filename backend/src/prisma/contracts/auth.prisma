@@ -1,0 +1,74 @@
+// use prisma-8
+
+model AuthUser {
+  id            String          @id @onCreate(uuid())
+  name          String
+  email         String        @unique
+  emailVerified Boolean       @default(false)
+  image         String?
+  createdAt     TimestamptzJsDate(3)      @default(now()) 
+  updatedAt     TimestamptzJsDate(3)      @onCreate(now()) @onUpdate(now())
+  sessions      AuthSession[]
+  accounts      AuthAccount[]
+
+  @@map("users")
+}
+
+model AuthSession {
+  id        String     @id @onCreate(uuid())
+  userId    String
+  user      AuthUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+  token     String   @unique
+  expiresAt TimestamptzJsDate(3)
+  ipAddress String?
+  userAgent String?
+  createdAt TimestamptzJsDate(3) @default(now())
+  updatedAt TimestamptzJsDate(3) @onCreate(now()) @onUpdate(now()) 
+
+  @@index([userId], map: "session_userId_idx")
+  @@map("sessions")
+}
+
+model AuthAccount {
+  id                    String      @id @onCreate(uuid())
+  accountId             String
+  providerId            String
+  userId                String
+  user                  AuthUser  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  TimestamptzJsDate(3)? 
+  refreshTokenExpiresAt TimestamptzJsDate(3)? 
+  scope                 String?
+  password              String?
+  createdAt             TimestamptzJsDate(3)  @default(now())
+  updatedAt             TimestamptzJsDate(3)  @onCreate(now()) @onUpdate(now())
+
+  @@index([userId], map: "account_userId_idx")
+  @@map("accounts")
+}
+
+model AuthVerification {
+  id         String     @id @onCreate(uuid())
+  identifier String
+  value      String
+  expiresAt  TimestamptzJsDate(3)
+  createdAt  TimestamptzJsDate(3) @default(now())
+  updatedAt  TimestamptzJsDate(3) @onCreate(now()) @onUpdate(now())
+
+  @@index([identifier], map: "verification_identifier_idx")
+  @@map("verifications")
+}
+
+model AuthJwks {
+  id         String      @id @onCreate(uuid())
+  publicKey  String
+  privateKey String
+  alg        String?
+  crv        String?
+  createdAt  TimestamptzJsDate(3)  @default(now())
+  expiresAt  TimestamptzJsDate(3)?
+
+  @@map("jwks")
+}

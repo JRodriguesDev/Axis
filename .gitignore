@@ -1,7 +1,9 @@
 */dist
 */node_modules
 */*.tsbuildinfo
+*/.env*
 .env*
+backend/src/prisma/generated
 frontend/*.pem
 frontend/.DS_Store
 frontend/npm-debug.log*
@@ -11,3 +13,4 @@ frontend/out/
 frontend/.next/
 frontend/coverage
 frontend/cache
+frontend/prisma/generated
