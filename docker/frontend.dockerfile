@@ -18,7 +18,7 @@ WORKDIR /frontend
 ENV HOSTNAME="0.0.0.0"
 COPY --from=builder --chown=nonroot:nonroot /frontend/.next/standalone ./
 COPY --from=builder --chown=nonroot:nonroot /frontend/.next/static ./.next/static
-COPY --from=builder --chown=nonroot:nonroot /frontend/public ./public
+# COPY --from=builder --chown=nonroot:nonroot /frontend/public ./public
 USER nonroot
 EXPOSE 3000
 CMD ["server.js"]
