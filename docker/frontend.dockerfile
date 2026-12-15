@@ -10,7 +10,7 @@ CMD ["npm", "run", "dev"]
 
 FROM base AS builder
 COPY . .
-npx prisma generate --config prisma7.config.ts
+RUN npx prisma generate --config prisma7.config.ts
 RUN npm run build
 RUN mkdir -p .next/standalone/.next/cache
 
