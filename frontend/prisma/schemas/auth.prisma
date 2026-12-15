@@ -1,0 +1,72 @@
+model AuthUser {
+  createdAt     DateTime      @default(now()) @db.Timestamptz(3)
+  email         String        @unique
+  emailVerified Boolean       @default(false)
+  id            String        @id @default(uuid()) @db.Uuid
+  image         String?
+  name          String
+  updatedAt     DateTime      @updatedAt @db.Timestamptz(3)
+  accounts      AuthAccount[]
+  sessions      AuthSession[]
+
+  @@map("users")
+}
+
+model AuthSession {
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  expiresAt DateTime @db.Timestamptz(3)
+  id        String   @id @default(uuid()) @db.Uuid
+  ipAddress String?
+  token     String   @unique
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+  userAgent String?
+  userId    String   @db.Uuid
+  user      AuthUser @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([userId], map: "session_userId_idx")
+  @@map("sessions")
+}
+
+model AuthAccount {
+  accessToken           String?
+  accessTokenExpiresAt  DateTime? @db.Timestamptz(3)
+  accountId             String
+  createdAt             DateTime  @default(now()) @db.Timestamptz(3)
+  id                    String    @id @default(uuid()) @db.Uuid
+  idToken               String?
+  password              String?
+  providerId            String
+  refreshToken          String?
+  refreshTokenExpiresAt DateTime? @db.Timestamptz(3)
+  scope                 String?
+  updatedAt             DateTime  @updatedAt @db.Timestamptz(3)
+  userId                String    @db.Uuid
+  user                  AuthUser  @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([userId], map: "account_userId_idx")
+  @@map("accounts")
+}
+
+model AuthVerification {
+  createdAt  DateTime @default(now()) @db.Timestamptz(3)
+  expiresAt  DateTime @db.Timestamptz(3)
+  id         String   @id @default(uuid()) @db.Uuid
+  identifier String
+  updatedAt  DateTime @updatedAt @db.Timestamptz(3)
+  value      String
+
+  @@index([identifier], map: "verification_identifier_idx")
+  @@map("verifications")
+}
+
+model AuthJwks {
+  id         String      @id @default(uuid()) @db.Uuid
+  publicKey  String
+  privateKey String
+  alg        String?
+  crv        String?
+  createdAt  DateTime  @updatedAt @db.Timestamptz(3)
+  expiresAt  DateTime? @db.Timestamptz(3)
+
+  @@map("jwks")
+}
