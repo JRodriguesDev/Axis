@@ -10,6 +10,7 @@ CMD ["npm", "run", "start:dev"]
 
 FROM base AS builder
 COPY . .
+RUN npx prisma contract emit
 RUN npm run build
 RUN npm prune --omit=dev
 
