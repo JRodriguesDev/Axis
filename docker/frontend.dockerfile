@@ -10,6 +10,9 @@ CMD ["npm", "run", "dev"]
 
 FROM base AS builder
 COPY . .
+ENV DATABASE_URL="postgresql://build:build@localhost:5432/build"
+ENV BETTER_AUTH_SECRET="build-time-placeholder-secret-key-min-32-chars"
+ENV BETTER_AUTH_URL="http://localhost:3000"
 RUN npx prisma generate --config prisma7.config.ts
 RUN npm run build
 RUN mkdir -p .next/standalone/.next/cache
