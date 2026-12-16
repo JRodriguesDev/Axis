@@ -2,11 +2,11 @@ import BackgroundPaths from '@/components/kokonutui/background-paths';
 import { Header } from '@/app/_components/header';
 import { Footer } from '@/app/_components/footer';
 
-export default function AuthLayout({
+const AuthLayout = ({
   children,
 }: Readonly<{
   children: React.ReactNode;
-}>) {
+}>) => {
   return (
     <BackgroundPaths className="min-h-screen w-full bg-zinc-950 text-zinc-50">
       <div className="relative z-10 flex min-h-screen w-full flex-col">
@@ -18,4 +18,6 @@ export default function AuthLayout({
       </div>
     </BackgroundPaths>
   );
-}
+};
+
+export default AuthLayout;
