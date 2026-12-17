@@ -5,7 +5,7 @@ const DashBoardLayout = ({ children }: { children: React.ReactNode }) => {
     <div className="min-h-screen bg-zinc-950 text-zinc-50">
       <DashboardHeader />
 
-      <main className="mx-auto w-full px-4 pt-24 pb-10 sm:px-6">{children}</main>
+      <main className="mx-auto w-full px-4 pt-10 pb-10 sm:px-6">{children}</main>
     </div>
   );
 };

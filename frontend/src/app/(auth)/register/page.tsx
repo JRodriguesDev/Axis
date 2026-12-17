@@ -34,7 +34,7 @@ const Page = () => {
   const signIn = async () => {
     await authClient.signIn.social({
       provider: 'google',
-      errorCallbackURL: '/login',
+      errorCallbackURL: '/error',
     });
   };
 

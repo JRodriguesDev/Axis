@@ -3,5 +3,4 @@ export const DASHBOARD_NAV_ITEMS = [
   { label: 'Transações', href: '#' },
   { label: 'Investimentos', href: '#' },
   { label: 'Axis IA', href: '#' },
-  { label: 'Conta', href: '#' },
 ];

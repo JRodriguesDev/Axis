@@ -41,8 +41,19 @@ export const auth = betterAuth({
   },
   account: {
     modelName: 'authAccount',
+    accountLinking: {
+      enabled: true,
+      trustedProviders: ['google'],
+      allowDifferentEmails: false,
+      disableImplicitLinking: false,
+      allowUnlinkingAll: false,
+      updateUserInfoOnLink: true,
+    },
   },
   verification: {
     modelName: 'authVerification',
+  },
+  onAPIError: {
+    errorURL: '/error',
   },
 });

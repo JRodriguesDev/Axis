@@ -1,21 +1,43 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
 import { User, ShieldCheck, Sparkles } from 'lucide-react';
 import ProfileDropdown from '@/components/kokonutui/profile-dropdown';
 import { authClient } from '@/lib/betterAuth/auth-client';
+import { useRouter } from 'next/navigation';
 
 export const ProfileAccount = () => {
+  const { data: sessionData, isPending } = authClient.useSession();
+  const router = useRouter();
+
+  const handleSignOut = async () => {
+    await authClient.signOut({ disableRedirect: true });
+    router.push('/login');
+    router.refresh();
+  };
+
+  if (isPending) {
+    return (
+      <div
+        aria-label="Carregando perfil"
+        className="h-9 w-9 animate-pulse rounded-full border border-zinc-800 bg-zinc-800/80"
+      />
+    );
+  }
+
+  if (!sessionData) return null;
+
+  const { user } = sessionData;
+
   return (
     <ProfileDropdown
       accounts={[
         {
-          id: 'id',
-          name: 'name',
-          email: 'email',
+          id: user.id,
+          name: user.name,
+          email: user.email,
+          image: user.image,
         },
       ]}
-      status="online"
       defaultTheme="dark"
       items={[
         {
@@ -34,7 +56,7 @@ export const ProfileAccount = () => {
           href: '#',
         },
       ]}
-      onSignOut={() => console.log('sign out')}
+      onSignOut={handleSignOut}
       holdDuration={1000}
     />
   );

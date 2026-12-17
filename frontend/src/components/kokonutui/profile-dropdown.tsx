@@ -45,6 +45,7 @@ import {
   useState,
 } from 'react';
 import { cn } from '@/lib/utils';
+import Image from 'next/image';
 
 /**
  * A Notionists face by Zoish (CC0), drawn by DiceBear from the name. It sits
@@ -63,6 +64,7 @@ export interface Account {
   face?: boolean;
   /** Plain label shown in the menu header, such as "Pro". */
   plan?: string;
+  image?: string | null;
 }
 
 export type AccountStatus = 'online' | 'away' | 'busy';
@@ -263,13 +265,25 @@ function Avatar({
         className
       )}
     >
-      {initialsOf(account)}
-      {account.face ? (
-        <span
-          className="absolute inset-0 rounded-full bg-center bg-cover"
-          style={{ backgroundImage: face(account.name) }}
+      {account.image ? (
+        <Image
+          src={account.image}
+          alt={account.name}
+          fill
+          sizes="40px"
+          className="absolute inset-0 h-full w-full rounded-full object-cover"
         />
-      ) : null}
+      ) : (
+        <>
+          {initialsOf(account)}
+          {account.face ? (
+            <span
+              className="absolute inset-0 rounded-full bg-center bg-cover"
+              style={{ backgroundImage: face(account.name) }}
+            />
+          ) : null}
+        </>
+      )}
       {dot ? (
         <span
           className={cn(
@@ -300,7 +314,7 @@ function Identity({
   shared: boolean;
   account: Account;
   tone: number;
-  status: AccountStatus;
+  status?: AccountStatus;
   transition: Transition;
   stacked: boolean;
 }) {
@@ -886,7 +900,7 @@ export default function ProfileDropdown({
             account={account}
             shared={!sharedInPanel}
             stacked={false}
-            status={status}
+            //status={status}
             tone={tone}
             transition={sharedTransition}
             uid={uid}
@@ -937,7 +951,7 @@ export default function ProfileDropdown({
                     account={account}
                     shared={sharedInPanel}
                     stacked
-                    status={status}
+                    //status={status}
                     tone={tone}
                     transition={sharedTransition}
                     uid={uid}
