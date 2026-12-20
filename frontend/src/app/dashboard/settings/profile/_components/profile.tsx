@@ -1,3 +1,5 @@
+'use client';
+
 import { User, Mail } from 'lucide-react';
 import {
   Card,
@@ -12,6 +14,10 @@ import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { FadeIn } from '@/app/_components/motions';
 import Image from 'next/image';
+import { useActionState } from 'react';
+import { UserNameFormType } from '../types';
+import { changeUserNameAction } from '../actions';
+import ParticleButton from '@/components/kokonutui/particle-button';
 
 type ProfileType = {
   name: string;
@@ -19,7 +25,13 @@ type ProfileType = {
   image?: string | null;
 };
 
+const initialState: UserNameFormType = {
+  success: false,
+};
+
 export const Profile = ({ profile }: { profile: ProfileType }) => {
+  const [state, formAction, pending] = useActionState(changeUserNameAction, initialState);
+
   const initials = profile.name
     .trim()
     .split(/\s+/)
@@ -65,22 +77,30 @@ export const Profile = ({ profile }: { profile: ProfileType }) => {
 
           {/* Campos Nome e E-mail */}
           <div className="grid gap-5 sm:grid-cols-2">
-            <div className="space-y-2">
-              <Label htmlFor="profile-name" className="text-zinc-300">
-                Nome completo
-              </Label>
-              <div className="relative">
-                <User className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-zinc-500" />
-                <Input
-                  id="profile-name"
-                  name="name"
-                  type="text"
-                  defaultValue={profile.name}
-                  placeholder="Seu nome"
-                  className="border-zinc-800 bg-zinc-950/70 pl-9 text-zinc-100 placeholder:text-zinc-600 focus-visible:border-emerald-500/60 focus-visible:ring-emerald-500/20"
-                />
+            <form action={formAction} id="formUserName">
+              <div className="space-y-2">
+                <Label htmlFor="profile-name" className="text-zinc-300">
+                  Nome completo
+                </Label>
+                <div className="relative">
+                  <User className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+                  <Input
+                    id="profile-name"
+                    name="name"
+                    type="text"
+                    disabled={pending}
+                    defaultValue={profile.name}
+                    placeholder="Seu nome"
+                    className="border-zinc-800 bg-zinc-950/70 pl-9 text-zinc-100 placeholder:text-zinc-600 focus-visible:border-emerald-500/60 focus-visible:ring-emerald-500/20"
+                  />
+                </div>
+                {!state.success && state.error && (
+                  <p role="alert" className="text-xs text-red-400">
+                    {state.error}
+                  </p>
+                )}
               </div>
-            </div>
+            </form>
 
             <div className="space-y-2">
               <Label htmlFor="profile-email" className="text-zinc-300">
@@ -105,12 +125,20 @@ export const Profile = ({ profile }: { profile: ProfileType }) => {
           <p className="text-xs text-zinc-500">
             O e-mail principal é vinculado à sua conta e não pode ser alterado.
           </p>
-          <Button
-            type="button"
+          <ParticleButton
+            type="submit"
+            form="formUserName"
+            disabled={pending}
+            status={
+              pending ? 'pending' : state.success ? 'success' : state.error ? 'error' : 'idle'
+            }
+            pendingLabel="Salvando..."
+            successLabel="Nome atualizado!"
+            errorLabel="Tente novamente"
             className="bg-emerald-600 font-medium text-white hover:bg-emerald-500"
           >
             Salvar alterações
-          </Button>
+          </ParticleButton>
         </CardFooter>
       </Card>
     </FadeIn>
