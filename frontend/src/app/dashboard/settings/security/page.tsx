@@ -4,6 +4,7 @@ import { TwoFactor } from './_components/two-factor';
 import { auth } from '@/lib/betterAuth/auth';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
+import GlitchText from '@/components/kokonutui/glitch-text';
 
 const Page = async () => {
   const reqHeaders = await headers();
@@ -20,7 +21,12 @@ const Page = async () => {
       {/* Cabeçalho da Página */}
       <FadeIn duration={0.35}>
         <div className="space-y-1">
-          <h1 className="text-2xl font-bold tracking-tight text-zinc-50">Segurança e Acesso</h1>
+          <GlitchText
+            className="text-2xl font-bold tracking-tight text-zinc-50"
+            trigger="idle"
+            intensity="strong"
+            text="Segurança e Acesso"
+          />
           <p className="text-sm text-zinc-400">
             Atualize sua senha, proteja sua conta com verificação em duas etapas e gerencie sessões
             ativas.

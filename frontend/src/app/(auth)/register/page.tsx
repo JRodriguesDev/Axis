@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { User, Mail, Lock } from 'lucide-react';
+import { User, Mail, Lock, Eye, EyeOff } from 'lucide-react';
 import {
   Card,
   CardContent,
@@ -13,7 +13,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
-import ParticleButton from '@/components/kokonutui/particle-button';
+import SpecularButton from '@/components/SpecularButton';
 import { FadeIn } from '@/app/_components/motions';
 import { FormRegisterType } from '../types';
 import { useActionState, useEffect } from 'react';
@@ -22,6 +22,7 @@ import { registerFormAction } from '../actions';
 import { toast } from '@/components/ui/toast';
 import GlitchText from '@/components/kokonutui/glitch-text';
 import { createAuthClient } from 'better-auth/client';
+import { useState } from 'react';
 
 const initialState: FormRegisterType = {
   success: false,
@@ -29,6 +30,7 @@ const initialState: FormRegisterType = {
 
 const Page = () => {
   const [state, formAction, pending] = useActionState(registerFormAction, initialState);
+  const [showPassword, setShowPassword] = useState(false);
   const authClient = createAuthClient();
 
   const signIn = async () => {
@@ -109,7 +111,7 @@ const Page = () => {
                 <Input
                   id="name"
                   name="name"
-                  type="text"
+                  type={showPassword ? 'text' : 'password'}
                   placeholder="Seu nome"
                   disabled={pending}
                   className="border-zinc-800 bg-zinc-950/70 pl-9 text-zinc-100 placeholder:text-zinc-600 focus-visible:border-zinc-600 focus-visible:ring-zinc-500/20"
@@ -150,11 +152,19 @@ const Page = () => {
                 <Input
                   id="password"
                   name="password"
-                  type="password"
+                  type={showPassword ? 'text' : 'password'}
                   placeholder="••••••••"
                   disabled={pending}
                   className="border-zinc-800 bg-zinc-950/70 pl-9 text-zinc-100 placeholder:text-zinc-600 focus-visible:border-zinc-600 focus-visible:ring-zinc-500/20"
                 />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  className="absolute top-1/2 right-3 -translate-y-1/2 text-zinc-500 transition-colors hover:text-zinc-300"
+                  aria-label="Alternar visibilidade da senha atual"
+                >
+                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
               </div>
               {!state.success && state.fields?.password && (
                 <p className="text-xs text-red-400">{state.fields.password}</p>
@@ -170,11 +180,19 @@ const Page = () => {
                 <Input
                   id="confirmPassword"
                   name="confirmPassword"
-                  type="password"
+                  type={showPassword ? 'text' : 'password'}
                   placeholder="••••••••"
                   disabled={pending}
                   className="border-zinc-800 bg-zinc-950/70 pl-9 text-zinc-100 placeholder:text-zinc-600 focus-visible:border-zinc-600 focus-visible:ring-zinc-500/20"
                 />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  className="absolute top-1/2 right-3 -translate-y-1/2 text-zinc-500 transition-colors hover:text-zinc-300"
+                  aria-label="Alternar visibilidade da senha atual"
+                >
+                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
               </div>
               {!state.success && state.fields?.confirmPassword && (
                 <p className="text-xs text-red-400">{state.fields?.confirmPassword}</p>
@@ -183,20 +201,34 @@ const Page = () => {
 
             {/* Botão Submit do Kokonut UI */}
             <div className="flex justify-center pt-2">
-              <ParticleButton
+              <SpecularButton
                 type="submit"
                 form="formRegister"
                 disabled={pending}
-                status={
-                  pending ? 'pending' : state.success ? 'success' : state.error ? 'error' : 'idle'
-                }
-                pendingLabel="Criando conta..."
-                successLabel="Conta criada!"
-                errorLabel="Tente novamente"
-                className="h-10 min-w-48 justify-center bg-zinc-100 font-semibold text-zinc-950 hover:bg-white cursor-pointer"
+                size="md"
+                radius={8}
+                tint={state.success ? '#10b981' : state.error ? '#ef4444' : '#ffffff'}
+                tintOpacity={state.success || state.error ? 0.12 : 0.07}
+                textColor="#f5f5f5"
+                lineColor={state.success ? '#6ee7b7' : state.error ? '#fca5a5' : '#ffffff'}
+                baseColor="#525252"
+                intensity={1.5}
+                idleIntensity={0.6}
+                shineSize={24}
+                shineFade={80}
+                thickness={1.5}
+                glow={1}
+                followMouse
+                proximity={200}
               >
-                Criar conta
-              </ParticleButton>
+                {pending
+                  ? 'Criando conta...'
+                  : state.success
+                    ? 'Conta criada!'
+                    : state.error
+                      ? 'Tente novamente'
+                      : 'Criar conta'}
+              </SpecularButton>
             </div>
           </Form>
         </CardContent>

@@ -5,6 +5,7 @@ import { headers } from 'next/headers';
 import { auth } from '@/lib/betterAuth/auth';
 import { redirect } from 'next/navigation';
 import { LinkAccount } from './_components/link-account';
+import GlitchText from '@/components/kokonutui/glitch-text';
 
 const Page = async () => {
   const reqHeaders = await headers();
@@ -22,7 +23,12 @@ const Page = async () => {
       {/* Cabeçalho da Página */}
       <FadeIn duration={0.35}>
         <div className="space-y-1">
-          <h1 className="text-2xl font-bold tracking-tight text-zSA Dinc-50">Perfil da Conta</h1>
+          <GlitchText
+            className="text-2xl font-bold tracking-tight text-zSA Dinc-50"
+            trigger="idle"
+            intensity="strong"
+            text="Perfil da Conta"
+          />
           <p className="text-sm text-zinc-400">
             Gerencie suas informações pessoais e métodos de acesso vinculados.
           </p>

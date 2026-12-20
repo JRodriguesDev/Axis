@@ -43,7 +43,7 @@ export const ProfileAccount = () => {
         {
           label: 'Perfil',
           icon: <User className="h-4 w-4" />,
-          href: '#',
+          href: '/dashboard/settings/profile',
         },
         {
           label: 'Personalizar Axis IA',
@@ -53,7 +53,7 @@ export const ProfileAccount = () => {
         {
           label: 'Segurança',
           icon: <ShieldCheck className="h-4 w-4" />,
-          href: '#',
+          href: '/dashboard/settings/security',
         },
       ]}
       onSignOut={handleSignOut}
