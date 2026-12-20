@@ -2,7 +2,7 @@ import { betterAuth } from 'better-auth';
 import { nextCookies } from 'better-auth/next-js';
 import { prismaAdapter } from 'better-auth/adapters/prisma';
 import { prisma } from '@/lib/prisma/prisma';
-import { jwt } from 'better-auth/plugins';
+import { jwt, twoFactor } from 'better-auth/plugins';
 
 export const auth = betterAuth({
   baseURL: process.env.BETTER_AUTH_URL,
@@ -15,6 +15,7 @@ export const auth = betterAuth({
         },
       },
     }),
+    twoFactor({ twoFactorTable: 'authTwoFactor' }),
   ],
   database: prismaAdapter(prisma, { provider: 'postgresql' }),
   socialProviders: {
