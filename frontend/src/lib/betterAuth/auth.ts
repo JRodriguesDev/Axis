@@ -3,6 +3,7 @@ import { nextCookies } from 'better-auth/next-js';
 import { prismaAdapter } from 'better-auth/adapters/prisma';
 import { prisma } from '@/lib/prisma/prisma';
 import { jwt, twoFactor } from 'better-auth/plugins';
+import { sendResetEmail } from '@/services/email/send-reset-email';
 
 export const auth = betterAuth({
   baseURL: process.env.BETTER_AUTH_URL,
@@ -15,7 +16,9 @@ export const auth = betterAuth({
         },
       },
     }),
-    twoFactor({ twoFactorTable: 'authTwoFactor' }),
+    twoFactor({
+      twoFactorTable: 'authTwoFactor',
+    }),
   ],
   database: prismaAdapter(prisma, { provider: 'postgresql' }),
   socialProviders: {
@@ -28,6 +31,13 @@ export const auth = betterAuth({
   emailAndPassword: {
     enabled: true,
     autoSignIn: true,
+    revokeSessionsOnPasswordReset: true,
+    sendResetPassword: async ({ user, url }) => {
+      void sendResetEmail({
+        to: user.email,
+        url: url,
+      });
+    },
   },
   advanced: {
     database: {

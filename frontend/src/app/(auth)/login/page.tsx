@@ -128,7 +128,7 @@ const Page = () => {
                   Senha
                 </Label>
                 <Link
-                  href="#"
+                  href="/forgot-password"
                   className="text-xs text-zinc-400 transition-colors hover:text-zinc-100"
                 >
                   Esqueceu a senha?
