@@ -16,13 +16,12 @@ import { Button } from '@/components/ui/button';
 import SpecularButton from '@/components/SpecularButton';
 import { FadeIn } from '@/app/_components/motions';
 import { FormLoginType } from '../types';
-import { useActionState, useEffect } from 'react';
+import { useActionState, useEffect, useState } from 'react';
 import Form from 'next/form';
 import { loginFormAction } from '../actions';
 import { toast } from '@/components/ui/toast';
 import GlitchText from '@/components/kokonutui/glitch-text';
-import { createAuthClient } from 'better-auth/client';
-import { useState } from 'react';
+import { authClient } from '@/lib/betterAuth/auth-client';
 
 const initialState: FormLoginType = {
   success: false,
@@ -31,7 +30,6 @@ const initialState: FormLoginType = {
 const Page = () => {
   const [state, formAction, pending] = useActionState(loginFormAction, initialState);
   const [showPassword, setShowPassword] = useState(false);
-  const authClient = createAuthClient();
 
   const signIn = async () => {
     await authClient.signIn.social({

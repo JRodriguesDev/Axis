@@ -20,6 +20,7 @@ import { FadeIn } from '@/app/_components/motions';
 import { TwoFactorFormType } from '../types';
 import { enableTwoFactorAction, disableTwoFactorAction } from '../actions';
 import SpecularButton from '@/components/SpecularButton';
+import { toast } from '@/components/ui/toast';
 
 type TwoFactorParams = {
   twoFactorEnabled: boolean;
@@ -35,9 +36,28 @@ export const TwoFactor = ({ twoFactorParams }: { twoFactorParams: TwoFactorParam
   const [open, setOpen] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
-  const action = twoFactorEnabled ? disableTwoFactorAction : enableTwoFactorAction;
+  const handleAction = async (
+    _prevState: TwoFactorFormType,
+    form: FormData
+  ): Promise<TwoFactorFormType> => {
+    const action = twoFactorEnabled ? disableTwoFactorAction : enableTwoFactorAction;
+    const result = await action(_prevState, form);
 
-  const [state, formAction, pending] = useActionState(action, initialState);
+    if (result.success) {
+      toast.add({
+        type: 'success',
+        description: twoFactorEnabled
+          ? 'Autenticação em dois fatores desativada!'
+          : 'Autenticação em dois fatores ativada!',
+      });
+      setOpen(false);
+      return initialState;
+    }
+
+    return result;
+  };
+
+  const [state, formAction, pending] = useActionState(handleAction, initialState);
 
   const handleOpenChange = (isOpen: boolean) => {
     setOpen(isOpen);

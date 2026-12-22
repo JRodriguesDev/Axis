@@ -131,11 +131,20 @@ export const enableTwoFactorAction = async (
   const { currentPassword } = validationField.data;
 
   try {
+    const reqHeaders = await headers();
+    await auth.api.enableTwoFactor({
+      body: {
+        password: currentPassword,
+        method: 'otp',
+      },
+      headers: reqHeaders,
+    });
+    revalidatePath('/dashboard/settings/security');
     return { success: true };
   } catch (error: unknown) {
     return {
       success: false,
-      error: getAuthErrorMessage(error) ?? 'Não foi possível salvar a senha. Tente novamente.',
+      error: getAuthErrorMessage(error) ?? 'Não foi possível ativar o 2FA. Tente novamente.',
     };
   }
 };
@@ -161,11 +170,19 @@ export const disableTwoFactorAction = async (
   const { currentPassword } = validationField.data;
 
   try {
+    const reqHeaders = await headers();
+    await auth.api.disableTwoFactor({
+      body: {
+        password: currentPassword,
+      },
+      headers: reqHeaders,
+    });
+    revalidatePath('/dashboard/settings/security');
     return { success: true };
   } catch (error: unknown) {
     return {
       success: false,
-      error: getAuthErrorMessage(error) ?? 'Não foi possível salvar a senha. Tente novamente.',
+      error: getAuthErrorMessage(error) ?? 'Não foi possível desativar o 2FA. Tente novamente.',
     };
   }
 };

@@ -37,7 +37,7 @@ export const changeUserNameAction = async (
   } catch (error: unknown) {
     return {
       success: false,
-      error: getAuthErrorMessage(error) ?? 'Não foi possível salvar a senha. Tente novamente.',
+      error: getAuthErrorMessage(error) ?? 'Não foi possível salvar o nome. Tente novamente.',
     };
   }
 };
