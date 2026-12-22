@@ -10,6 +10,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
+import GlitchText from '@/components/kokonutui/glitch-text';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import ParticleButton from '@/components/kokonutui/particle-button';
@@ -54,7 +55,9 @@ const Page = () => {
     <FadeIn duration={0.5}>
       <Card className="border-zinc-800/80 bg-zinc-900/75 text-zinc-50 shadow-2xl backdrop-blur-xl">
         <CardHeader className="space-y-1 text-center">
-          <CardTitle className="text-2xl font-bold tracking-tight">Esqueceu sua senha?</CardTitle>
+          <CardTitle className="text-2xl font-bold tracking-tight">
+            <GlitchText trigger="idle" intensity="strong" text="Esqueceu sua senha?" />
+          </CardTitle>
           <CardDescription className="text-zinc-400">
             Informe seu e-mail e enviaremos um link para você criar uma nova senha
           </CardDescription>

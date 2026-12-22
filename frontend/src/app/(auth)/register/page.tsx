@@ -31,6 +31,7 @@ const initialState: FormRegisterType = {
 const Page = () => {
   const [state, formAction, pending] = useActionState(registerFormAction, initialState);
   const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfimrPassword] = useState(false);
   const authClient = createAuthClient();
 
   const signIn = async () => {
@@ -111,7 +112,7 @@ const Page = () => {
                 <Input
                   id="name"
                   name="name"
-                  type={showPassword ? 'text' : 'password'}
+                  type="text"
                   placeholder="Seu nome"
                   disabled={pending}
                   className="border-zinc-800 bg-zinc-950/70 pl-9 text-zinc-100 placeholder:text-zinc-600 focus-visible:border-zinc-600 focus-visible:ring-zinc-500/20"
@@ -180,18 +181,22 @@ const Page = () => {
                 <Input
                   id="confirmPassword"
                   name="confirmPassword"
-                  type={showPassword ? 'text' : 'password'}
+                  type={showConfirmPassword ? 'text' : 'password'}
                   placeholder="••••••••"
                   disabled={pending}
                   className="border-zinc-800 bg-zinc-950/70 pl-9 text-zinc-100 placeholder:text-zinc-600 focus-visible:border-zinc-600 focus-visible:ring-zinc-500/20"
                 />
                 <button
                   type="button"
-                  onClick={() => setShowPassword((prev) => !prev)}
+                  onClick={() => setShowConfimrPassword((prev) => !prev)}
                   className="absolute top-1/2 right-3 -translate-y-1/2 text-zinc-500 transition-colors hover:text-zinc-300"
                   aria-label="Alternar visibilidade da senha atual"
                 >
-                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  {showConfirmPassword ? (
+                    <EyeOff className="h-4 w-4" />
+                  ) : (
+                    <Eye className="h-4 w-4" />
+                  )}
                 </button>
               </div>
               {!state.success && state.fields?.confirmPassword && (

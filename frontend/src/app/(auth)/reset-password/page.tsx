@@ -8,6 +8,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
+import GlitchText from '@/components/kokonutui/glitch-text';
 import { FadeIn } from '@/app/_components/motions';
 import { FormResetPassword } from './_components/form-reset';
 
@@ -24,7 +25,9 @@ const Page = async ({ searchParams }: SearchParamsProps) => {
     <FadeIn duration={0.5}>
       <Card className="border-zinc-800/80 bg-zinc-900/75 text-zinc-50 shadow-2xl backdrop-blur-xl">
         <CardHeader className="space-y-1 text-center">
-          <CardTitle className="text-2xl font-bold tracking-tight">Redefinir senha</CardTitle>
+          <CardTitle className="text-2xl font-bold tracking-tight">
+            <GlitchText trigger="idle" intensity="strong" text="Redefinir senha" />
+          </CardTitle>
           <CardDescription className="text-zinc-400">
             Escolha uma nova senha para acessar sua conta no Axis
           </CardDescription>

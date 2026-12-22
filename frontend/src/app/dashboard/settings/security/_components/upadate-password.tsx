@@ -24,6 +24,7 @@ const initialState: PasswordFormType = {
 export const UpdatePassword = ({ hasPassword }: { hasPassword: boolean }) => {
   const [showCurrentPassword, setShowCurrentPassword] = useState(false);
   const [showNewPassword, setShowNewPassword] = useState(false);
+  const [showNewConfirmPassword, setShowNewConfirmPassword] = useState(false);
   const action = hasPassword ? changePasswordAction : setPasswordAction;
   const [state, formAction, pending] = useActionState(action, initialState);
 
@@ -115,18 +116,22 @@ export const UpdatePassword = ({ hasPassword }: { hasPassword: boolean }) => {
                   <Input
                     id="confirm-new-password"
                     name="confirmNewPassword"
-                    type={showNewPassword ? 'text' : 'password'}
+                    type={showNewConfirmPassword ? 'text' : 'password'}
                     disabled={pending}
                     placeholder="••••••••"
                     className="border-zinc-800 bg-zinc-950/70 pr-10 pl-9 text-zinc-100 placeholder:text-zinc-600 focus-visible:border-emerald-500/60 focus-visible:ring-emerald-500/20"
                   />
                   <button
                     type="button"
-                    onClick={() => setShowNewPassword((prev) => !prev)}
+                    onClick={() => setShowNewConfirmPassword((prev) => !prev)}
                     className="absolute top-1/2 right-3 -translate-y-1/2 text-zinc-500 transition-colors hover:text-zinc-300"
                     aria-label="Alternar visibilidade da confirmação de senha"
                   >
-                    {showNewPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    {showNewConfirmPassword ? (
+                      <EyeOff className="h-4 w-4" />
+                    ) : (
+                      <Eye className="h-4 w-4" />
+                    )}
                   </button>
                 </div>
                 {!state.success && state.fields?.confirmNewPassword && (
