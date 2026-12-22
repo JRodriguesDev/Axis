@@ -139,7 +139,6 @@ export const enableTwoFactorAction = async (
       },
       headers: reqHeaders,
     });
-    revalidatePath('/dashboard/settings/security');
     return { success: true };
   } catch (error: unknown) {
     return {
@@ -177,7 +176,6 @@ export const disableTwoFactorAction = async (
       },
       headers: reqHeaders,
     });
-    revalidatePath('/dashboard/settings/security');
     return { success: true };
   } catch (error: unknown) {
     return {

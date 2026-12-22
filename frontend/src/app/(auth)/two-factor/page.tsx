@@ -13,12 +13,12 @@ import {
 import GlitchText from '@/components/kokonutui/glitch-text';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import ParticleButton from '@/components/kokonutui/particle-button';
 import { FadeIn } from '@/app/_components/motions';
 import { useState } from 'react';
 import { authClient } from '@/lib/betterAuth/auth-client';
 import { toast } from '@/components/ui/toast';
 import { useRouter } from 'next/navigation';
+import SpecularButton from '@/components/SpecularButton';
 
 type Status = 'idle' | 'pending' | 'success' | 'error';
 
@@ -29,6 +29,8 @@ const Page = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (status === 'pending') return;
 
     if (code.length !== 6) {
       setStatus('error');
@@ -101,17 +103,26 @@ const Page = () => {
             </div>
 
             <div className="flex justify-center pt-2">
-              <ParticleButton
+              <SpecularButton
                 type="submit"
-                disabled={status === 'pending'}
-                status={status}
-                pendingLabel="Verificando..."
-                successLabel="Verificado!"
-                errorLabel="Tente novamente"
-                className="h-10 min-w-48 justify-center bg-zinc-100 font-semibold text-zinc-950 hover:bg-white"
+                size="md"
+                radius={8}
+                tint="#ffffff"
+                tintOpacity={0.07}
+                textColor="#f5f5f5"
+                lineColor="#ffffff"
+                baseColor="#525252"
+                intensity={1.5}
+                idleIntensity={0.6}
+                shineSize={24}
+                shineFade={80}
+                thickness={1.5}
+                glow={1}
+                followMouse
+                proximity={200}
               >
-                Verificar código
-              </ParticleButton>
+                {status === 'pending' ? 'Verificando...' : 'Verificar código'}
+              </SpecularButton>
             </div>
           </form>
         </CardContent>

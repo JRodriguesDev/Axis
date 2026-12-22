@@ -21,6 +21,7 @@ import { TwoFactorFormType } from '../types';
 import { enableTwoFactorAction, disableTwoFactorAction } from '../actions';
 import SpecularButton from '@/components/SpecularButton';
 import { toast } from '@/components/ui/toast';
+import { useRouter } from 'next/navigation';
 
 type TwoFactorParams = {
   twoFactorEnabled: boolean;
@@ -35,6 +36,7 @@ export const TwoFactor = ({ twoFactorParams }: { twoFactorParams: TwoFactorParam
   const { twoFactorEnabled, hasPassword } = twoFactorParams;
   const [open, setOpen] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const router = useRouter();
 
   const handleAction = async (
     _prevState: TwoFactorFormType,
@@ -51,6 +53,7 @@ export const TwoFactor = ({ twoFactorParams }: { twoFactorParams: TwoFactorParam
           : 'Autenticação em dois fatores ativada!',
       });
       setOpen(false);
+      router.refresh();
       return initialState;
     }
 
