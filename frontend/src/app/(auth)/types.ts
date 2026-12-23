@@ -19,3 +19,10 @@ export type FormRegisterType = AuthFormType & {
     confirmPassword?: string;
   };
 };
+
+export type FormResetPasswordType = AuthFormType & {
+  fields?: {
+    password?: string;
+    confirmPassword?: string;
+  };
+};

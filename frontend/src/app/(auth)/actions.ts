@@ -82,15 +82,29 @@ export const loginFormAction = async (
 
   const { email, password } = validationFields.data;
 
+  let requiresTwoFactor = false;
+
   try {
-    await auth.api.signInEmail({
+    const { headers: responseHeaders, response } = await auth.api.signInEmail({
+      returnHeaders: true,
       body: {
         email,
         password,
       },
       headers: await headers(),
     });
+    if ('twoFactorRedirect' in response) {
+      const cookieHeader = responseHeaders
+        .getSetCookie()
+        .map((cookie) => cookie.split(';')[0])
+        .join('; ');
+      await auth.api.sendTwoFactorOTP({
+        headers: new Headers({ cookie: cookieHeader }),
+      });
+      requiresTwoFactor = true;
+    }
   } catch (error: unknown) {
+    console.log(error);
     return {
       success: false,
       oldEmail: rawData.email,
@@ -98,6 +112,7 @@ export const loginFormAction = async (
         getAuthErrorMessage(error) ?? 'Erro interno ao autenticar. Tente novamente mais tarde.',
     };
   }
+  if (requiresTwoFactor) redirect('/two-factor');
 
   redirect('/');
 };

@@ -13,6 +13,19 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'lh3.googleusercontent.com',
+      },
+      // Se usar outro provedor OAuth (ex: GitHub) ou storage futuramente, basta adicionar aqui:
+      // {
+      //   protocol: 'https',
+      //   hostname: 'avatars.githubusercontent.com',
+      // },
+    ],
+  },
 };
 
 export default nextConfig;
