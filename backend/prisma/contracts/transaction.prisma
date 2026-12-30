@@ -1,0 +1,35 @@
+// use prisma-8
+
+enum TransactionType {
+  INCOME 
+  EXPENSE
+}
+
+enum PaymentMethod {
+  PIX
+  CASH
+  DEBIT_CARD
+  CREDIT_CARD
+  BANK_TRANSFER
+}
+
+model Transaction {
+  id String @id @onCreate(uuid())
+  title String
+  amount Decimal(precision: 10, scale: 2) 
+  type  TransactionType
+  paymentMethod PaymentMethod
+  date          Date
+  installmentGroupId String?
+  InstallmentNumer Int?
+  InstallmentTotal Int?
+
+  userId String
+  user AuthUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt TimestamptzJsDate(3) @default(now())
+  updatedAt TimestamptzJsDate(3) @onCreate(now()) @onUpdate(now())
+
+  @@index([installmentGroupId])
+  @@map("transactions")
+}

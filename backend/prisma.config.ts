@@ -5,15 +5,15 @@ import { definePrismaConfig } from 'prisma/config';
 export default definePrismaConfig({
   orm: ormConfig({
     contract: {
-      path: "./src/prisma/contracts/**/*.prisma",
+      path: "./prisma/contracts/**/*.prisma",
       requiredCapabilities: [...postgres18, ...postgresDriver],
     },
     db: {
       connection: process.env['DATABASE_URL']!,
     },
-    output: './src/prisma/generated',
+    output: './prisma/generated',
     migrations: {
-      dir: './src/prisma/migrations'
+      dir: './prisma/migrations'
     }
   }),
 });
