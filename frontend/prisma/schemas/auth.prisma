@@ -8,7 +8,6 @@ model AuthUser {
   twoFactorEnabled Boolean?
   twoFactor AuthTwoFactor?
 
-  userId String
   transactions Transaction[]
 
   updatedAt     DateTime      @updatedAt @db.Timestamptz(3)
