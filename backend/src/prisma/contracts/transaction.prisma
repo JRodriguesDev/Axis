@@ -13,16 +13,26 @@ enum PaymentMethod {
   BANK_TRANSFER
 }
 
+enum TransactionCategory {
+  INCOME     
+  FOOD       
+  BILLS      
+  TRANSPORT  
+  LEISURE    
+  OTHER     
+}
+
 model Transaction {
   id String @id @onCreate(uuid())
   title String
   amount Decimal(precision: 10, scale: 2) 
   type  TransactionType
+  category TransactionCategory
   paymentMethod PaymentMethod
   date          Date
   installmentGroupId String?
-  InstallmentNumer Int?
-  InstallmentTotal Int?
+  installmentNumber Int?
+  installmentTotal Int?
 
   userId String
   user AuthUser @relation(fields: [userId], references: [id], onDelete: Cascade)

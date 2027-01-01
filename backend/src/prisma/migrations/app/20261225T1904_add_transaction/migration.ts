@@ -50,7 +50,7 @@ export default class M extends Migration<Start, End> {
           primaryKey(['id']),
           checkExpression(
             'transactions_paymentMethod_check_247c086a',
-            sql`"paymentMethod" IN ('PIX', 'CASH', 'DEBIT_CARD', 'CREDIT_CARD', 'BANK_TRANSFER')`,
+            sql`"paymentMethod" IN ('PIX', 'CASH', 'DEBIT_CARD', 'CREDIT_CARD', 'BANK_TRANSFER')`
           ),
           checkExpression('transactions_type_check_5d925dfc', sql`"type" IN ('INCOME', 'EXPENSE')`),
         ],
