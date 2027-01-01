@@ -1,7 +1,5 @@
 import { z } from 'zod';
-import { PaymentMethod, TransactionType } from '@/types/transactions';
-import { TransactionCategory, CATEGORIES } from '@/app/dashboard/transactions/constants';
-import { Prisma } from '@/generated/client';
+import { PaymentMethod, TransactionType, TransactionCategory } from '@/types/transactions';
 
 export const createTransactionSchema = z.object({
   type: z.nativeEnum(TransactionType, { message: 'Selecione um tipo válido' }),
@@ -10,13 +8,9 @@ export const createTransactionSchema = z.object({
     .string()
     .min(1, 'Informe um valor.')
     .transform((val) => val.replace(',', '.'))
-    .refine((val) => Number(val) > 0, 'O valor deve ser maior que zero.')
-    .transform((val) => new Prisma.Decimal(val)),
-  date: z
-    .string()
-    .regex(/^\d{4}-\d{2}-\d{2}$/, 'Data inválida.')
-    .transform((val) => new Date(`${val}T12:00:00.000Z`)),
-  category: z.enum(CATEGORIES, { message: 'Selecione uma categoria válida.' }),
+    .refine((val) => Number(val) > 0, 'O valor deve ser maior que zero.'),
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Data inválida.'),
+  category: z.nativeEnum(TransactionCategory, { message: 'Selecione uma categoria válida.' }),
   paymentMethod: z.nativeEnum(PaymentMethod, {
     message: 'Selecione um metodo de pagamento válida.',
   }),

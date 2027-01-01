@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { LayoutGrid, List, Search, Table2 } from 'lucide-react';
 import { TransactionType } from '../types';
-import { CATEGORIES } from '../constants';
+import { CATEGORY_OPTIONS } from '../constants';
 
 type ViewMode = 'table' | 'statement' | 'cards';
 
@@ -43,9 +43,9 @@ export const TransactionFilters = () => {
           className="h-9 rounded-lg border border-zinc-800 bg-zinc-950/80 px-3 text-sm text-zinc-200 focus:border-zinc-600 focus:outline-none"
         >
           <option value="all">Todas categorias</option>
-          {CATEGORIES.map((cat) => (
-            <option key={cat} value={cat}>
-              {cat}
+          {CATEGORY_OPTIONS.map((cat) => (
+            <option key={cat.value} value={cat.value}>
+              {cat.label}
             </option>
           ))}
         </select>

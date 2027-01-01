@@ -1,3 +1,3 @@
-import { PaymentMethod, TransactionType } from '@/generated/enums';
+import { PaymentMethod, TransactionType, TransactionCategory } from '@/generated/enums';
 
-export { PaymentMethod, TransactionType };
+export { PaymentMethod, TransactionType, TransactionCategory };

@@ -2,7 +2,7 @@
 
 import { useState, useActionState } from 'react';
 import { AlertCircle, ArrowDownRight, ArrowUpRight, CreditCard, Plus } from 'lucide-react';
-import { CATEGORIES } from '../constants';
+import { CATEGORY_OPTIONS } from '../constants';
 import SpecularButton from '@/components/SpecularButton';
 import { Button } from '@/components/ui/button';
 import {
@@ -25,8 +25,9 @@ import {
 import type { PaymentMethod, TransactionType } from '@/types/transactions';
 import { PAYMENT_OPTIONS } from '../constants';
 import { sanitizeDecimalInput } from '@/lib/helpers/form.helper';
-import { createTransactionExpenseAction, createTransactionIncomeAction } from '../actions';
+import { createTransactionAction } from '../actions';
 import { TransactionFormType } from '../types';
+import { toast } from '@/components/ui/toast';
 
 const initialState: TransactionFormType = {
   success: false,
@@ -35,14 +36,43 @@ const initialState: TransactionFormType = {
 export const TransactionDialog = () => {
   const [open, setOpen] = useState(false);
   const [type, setType] = useState<TransactionType>('INCOME');
-  const action = type === 'INCOME' ? createTransactionIncomeAction : createTransactionExpenseAction;
-  const [state, formAction, pending] = useActionState(action, initialState);
+
   const [amount, setAmount] = useState('');
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('PIX');
   const [categories, setCategories] = useState('');
   const [isInstallment, setIsInstallment] = useState(false);
   const [installments, setInstallments] = useState('3');
   const installmentValue = (Number(amount.replace(',', '.')) / Number(installments)).toFixed(2);
+
+  const resetForm = () => {
+    setType('INCOME');
+    setAmount('');
+    setPaymentMethod('PIX');
+    setCategories('');
+    setIsInstallment(false);
+    setInstallments('3');
+  };
+
+  const handleAction = async (
+    _prevState: TransactionFormType,
+    form: FormData
+  ): Promise<TransactionFormType> => {
+    const result = await createTransactionAction(_prevState, form);
+
+    if (result.success) {
+      toast.add({
+        type: 'success',
+        description: isIncome ? 'Entrada adicionada com sucesso!' : 'Saída adicionada com sucesso!',
+      });
+      resetForm();
+      setOpen(false);
+      return initialState;
+    }
+
+    return result;
+  };
+
+  const [state, formAction, pending] = useActionState(handleAction, initialState);
 
   const isIncome = type === 'INCOME';
   const showInstallmentOption = !isIncome && paymentMethod === 'CREDIT_CARD';
@@ -215,6 +245,8 @@ export const TransactionDialog = () => {
                   name="category"
                   onValueChange={(value) => setCategories(value as string)}
                   disabled={pending}
+                  items={CATEGORY_OPTIONS}
+                  value={categories}
                 >
                   <SelectTrigger
                     id="tx-category"
@@ -223,13 +255,13 @@ export const TransactionDialog = () => {
                     <SelectValue placeholder="Selecione" />
                   </SelectTrigger>
                   <SelectContent className="border-zinc-800 bg-zinc-900 text-zinc-100">
-                    {CATEGORIES.map((cat) => (
+                    {CATEGORY_OPTIONS.map((cat) => (
                       <SelectItem
-                        key={cat}
-                        value={cat}
+                        key={cat.value}
+                        value={cat.value}
                         className="focus:bg-zinc-800 focus:text-zinc-50"
                       >
-                        {cat}
+                        {cat.label}
                       </SelectItem>
                     ))}
                   </SelectContent>

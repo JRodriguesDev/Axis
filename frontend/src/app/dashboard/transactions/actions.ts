@@ -2,8 +2,12 @@
 
 import { TransactionFormType } from './types';
 import { createTransactionSchema } from '@/schemas/transaction.schema';
+import { headers } from 'next/headers';
+import { auth } from '@/lib/betterAuth/auth';
 
-export const createTransactionIncomeAction = async (
+const API_URL = process.env.API_URL ?? 'http://axis-backend-dev:8080';
+
+export const createTransactionAction = async (
   _prevState: TransactionFormType,
   form: FormData
 ): Promise<TransactionFormType> => {
@@ -14,7 +18,7 @@ export const createTransactionIncomeAction = async (
     date: form.get('date'),
     category: form.get('category'),
     paymentMethod: form.get('paymentMethod'),
-    installments: form.get('installments'),
+    installments: form.get('installments') || undefined,
   };
 
   const validationFields = createTransactionSchema.safeParse(rawData);
@@ -34,43 +38,45 @@ export const createTransactionIncomeAction = async (
     };
   }
 
-  console.log(validationFields.data);
+  const reqHeaders = await headers();
+  const tokenData = await auth.api.getToken({ headers: reqHeaders });
 
-  return { success: true };
-};
-
-export const createTransactionExpenseAction = async (
-  _prevState: TransactionFormType,
-  form: FormData
-): Promise<TransactionFormType> => {
-  const rawData = {
-    type: form.get('type'),
-    title: form.get('title'),
-    amount: form.get('amount'),
-    date: form.get('date'),
-    category: form.get('category'),
-    paymentMethod: form.get('paymentMethod'),
-    installments: form.get('installments'),
-  };
-
-  const validationFields = createTransactionSchema.safeParse(rawData);
-  if (!validationFields.success) {
-    const errors = validationFields.error.flatten().fieldErrors;
+  if (!tokenData?.token) {
     return {
       success: false,
-      fields: {
-        type: errors.type?.[0],
-        title: errors.title?.[0],
-        amount: errors.amount?.[0],
-        category: errors.category?.[0],
-        date: errors.date?.[0],
-        installments: errors.installments?.[0],
-        paymentMethod: errors.paymentMethod?.[0],
-      },
+      error: 'Sessão expirada. Faça login novamente.',
     };
   }
 
-  console.log(validationFields.data);
+  try {
+    const response = await fetch(`${API_URL}/transaction`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${tokenData.token}`,
+      },
+      body: JSON.stringify(validationFields.data),
+    });
+
+    if (response.status === 401) {
+      return {
+        success: false,
+        error: 'Não autorizado. Faça login novamente.',
+      };
+    }
+
+    if (!response.ok) {
+      return {
+        success: false,
+        error: 'Não foi possível salvar a movimentação.',
+      };
+    }
+  } catch {
+    return {
+      success: false,
+      error: 'Erro de comunicação com o servidor.',
+    };
+  }
 
   return { success: true };
 };
