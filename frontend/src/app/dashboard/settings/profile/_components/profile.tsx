@@ -11,11 +11,10 @@ import {
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Button } from '@/components/ui/button';
 import { FadeIn } from '@/app/_components/motions';
 import Image from 'next/image';
 import { useActionState } from 'react';
-import { UserNameFormType } from '../types';
+import { BaseFormType } from '@/common/types/form';
 import { changeUserNameAction } from '../actions';
 import ParticleButton from '@/components/kokonutui/particle-button';
 
@@ -25,7 +24,7 @@ type ProfileType = {
   image?: string | null;
 };
 
-const initialState: UserNameFormType = {
+const initialState: BaseFormType = {
   success: false,
 };
 

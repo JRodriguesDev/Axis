@@ -1,6 +1,6 @@
 'use server';
 
-import { TransactionFormType } from './types';
+import { TransactionFormType } from '@/app/dashboard/transactions/types';
 import { createTransactionSchema } from '@/schemas/transaction.schema';
 import { headers } from 'next/headers';
 import { auth } from '@/lib/betterAuth/auth';

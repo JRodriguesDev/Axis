@@ -4,56 +4,57 @@ import { useMemo, useState } from 'react';
 import { ArrowDownLeft, ArrowUpRight, Wallet } from 'lucide-react';
 import { CountUpValue } from '../../_components/count-up-value';
 import { SpotlightCard } from '../../_components/spotlight-card';
-import { Transaction, TransactionType } from '../types';
+import { Transaction } from '../types';
+import {TransactionType} from '@/common/types/finance'
 
 const INITIAL_TRANSACTIONS: Transaction[] = [
   {
     id: '1',
     title: 'Salário Mensal',
-    category: 'Renda',
+    category: 'BILLS',
     date: '2026-12-20',
     amount: 6500,
-    type: 'income',
+    type: 'INCOME',
   },
   {
     id: '2',
     title: 'Supermercado',
-    category: 'Alimentação',
+    category: 'FOOD',
     date: '2026-12-20',
     amount: 482.5,
-    type: 'expense',
+    type: 'EXPENSE',
   },
   {
     id: '3',
     title: 'Freelance UI/UX',
-    category: 'Renda',
+    category: 'BILLS',
     date: '2026-12-18',
     amount: 1850,
-    type: 'income',
+    type: 'INCOME',
   },
   {
     id: '4',
     title: 'Conta de Energia',
-    category: 'Moradia',
+    category: 'BILLS',
     date: '2026-12-18',
     amount: 214.9,
-    type: 'expense',
+    type: 'EXPENSE',
   },
   {
     id: '5',
     title: 'Assinatura Streaming',
-    category: 'Lazer',
+    category: 'LEISURE',
     date: '2026-12-15',
     amount: 59.9,
-    type: 'expense',
+    type: 'EXPENSE',
   },
   {
     id: '6',
     title: 'Internet Fibra',
-    category: 'Moradia',
+    category: 'BILLS',
     date: '2026-12-15',
     amount: 119.9,
-    type: 'expense',
+    type: 'EXPENSE',
   },
 ];
 
@@ -78,10 +79,10 @@ export const OverviewTransaction = () => {
 
   const totals = useMemo(() => {
     const income = filtered
-      .filter((t) => t.type === 'income')
+      .filter((t) => t.type === 'INCOME')
       .reduce((acc, t) => acc + t.amount, 0);
     const expense = filtered
-      .filter((t) => t.type === 'expense')
+      .filter((t) => t.type === 'EXPENSE')
       .reduce((acc, t) => acc + t.amount, 0);
     return { income, expense, balance: income - expense };
   }, [filtered]);

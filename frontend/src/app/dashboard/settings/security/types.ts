@@ -1,11 +1,9 @@
-export type PasswordFormType = {
-  success: boolean;
-  error?: string;
+import {BaseFormType} from '@/common/types/form'
+
+export type PasswordFormType = BaseFormType & {
   fields?: {
     currentPassword?: string;
     newPassword?: string;
     confirmNewPassword?: string;
   };
 };
-
-export type TwoFactorFormType = Pick<PasswordFormType, 'success' | 'error'>;

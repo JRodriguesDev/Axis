@@ -50,12 +50,13 @@ const Page = () => {
       setStatus('error');
       toast.add({
         type: 'error',
-        description: error.message ?? 'Código inválido ou expirado.',
+        description: 'Código inválido ou expirado.',
       });
       return;
     }
 
     setStatus('success');
+    router.refresh()
     router.push('/');
   };
 
@@ -95,6 +96,7 @@ const Page = () => {
                   autoComplete="one-time-code"
                   maxLength={6}
                   value={code}
+                  disabled={status === 'pending'}
                   onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
                   placeholder="000000"
                   className="border-zinc-800 bg-zinc-950/70 pr-9 pl-9 text-center font-mono text-lg tracking-[0.5em] text-zinc-100 placeholder:text-zinc-600 focus-visible:border-zinc-600 focus-visible:ring-zinc-500/20"
@@ -105,6 +107,7 @@ const Page = () => {
             <div className="flex justify-center pt-2">
               <SpecularButton
                 type="submit"
+                disabled={status === 'pending'}
                 size="md"
                 radius={8}
                 tint="#ffffff"

@@ -1,17 +1,13 @@
-type AuthFormType = {
-  success: boolean;
-  error?: string;
-  oldEmail?: string;
-};
+import {BaseFormType} from '@/common/types/form'
 
-export type FormLoginType = AuthFormType & {
+export type FormLoginType = BaseFormType & {
   fields?: {
     email?: string;
     password?: string;
   };
 };
 
-export type FormRegisterType = AuthFormType & {
+export type FormRegisterType = BaseFormType & {
   fields?: {
     name?: string;
     email?: string;
@@ -20,7 +16,7 @@ export type FormRegisterType = AuthFormType & {
   };
 };
 
-export type FormResetPasswordType = AuthFormType & {
+export type FormResetPasswordType = BaseFormType & {
   fields?: {
     password?: string;
     confirmPassword?: string;

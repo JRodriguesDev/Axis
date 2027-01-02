@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 import { LayoutGrid, List, Search, Table2 } from 'lucide-react';
-import { TransactionType } from '../types';
-import { CATEGORY_OPTIONS } from '../constants';
+import { TransactionType } from '@/common/types/finance';
+import { CATEGORY_OPTIONS } from '@/common/constants/finance';
 
 type ViewMode = 'table' | 'statement' | 'cards';
 

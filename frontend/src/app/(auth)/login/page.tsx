@@ -28,7 +28,6 @@ const initialState: FormLoginType = {
 };
 
 const Page = () => {
-  const [state, formAction, pending] = useActionState(loginFormAction, initialState);
   const [showPassword, setShowPassword] = useState(false);
 
   const signIn = async () => {
@@ -38,9 +37,14 @@ const Page = () => {
     });
   };
 
-  useEffect(() => {
-    if (state.error) toast.add({ type: 'error', description: state.error });
-  }, [state]);
+  const handleAction = async (_prevState: FormLoginType, form: FormData): Promise<FormLoginType> => {
+    const result = await loginFormAction(_prevState, form)
+    if (!result.success && result.error) toast.add({ type: 'error', description: result.error });
+
+    return result
+  }
+
+  const [state, formAction, pending] = useActionState(handleAction, initialState);
 
   return (
     <FadeIn duration={0.5}>

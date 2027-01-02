@@ -17,7 +17,7 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 import { FadeIn } from '@/app/_components/motions';
-import { TwoFactorFormType } from '../types';
+import { BaseFormType } from '@/common/types/form';
 import { enableTwoFactorAction, disableTwoFactorAction } from '../actions';
 import SpecularButton from '@/components/SpecularButton';
 import { toast } from '@/components/ui/toast';
@@ -28,7 +28,7 @@ type TwoFactorParams = {
   hasPassword: boolean;
 };
 
-const initialState: TwoFactorFormType = {
+const initialState: BaseFormType = {
   success: false,
 };
 
@@ -39,9 +39,9 @@ export const TwoFactor = ({ twoFactorParams }: { twoFactorParams: TwoFactorParam
   const router = useRouter();
 
   const handleAction = async (
-    _prevState: TwoFactorFormType,
+    _prevState: BaseFormType,
     form: FormData
-  ): Promise<TwoFactorFormType> => {
+  ): Promise<BaseFormType> => {
     const action = twoFactorEnabled ? disableTwoFactorAction : enableTwoFactorAction;
     const result = await action(_prevState, form);
 

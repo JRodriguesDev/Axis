@@ -1,4 +1,4 @@
-export type UserNameFormType = {
+export type BaseFormType = {
   success: boolean;
   error?: string;
-};
+}

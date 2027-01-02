@@ -1,17 +1,16 @@
-export type TransactionType = 'income' | 'expense';
+import {TransactionType, TransactionCategoryType} from '@/common/types/finance'
+import {BaseFormType} from '@/common/types/form'
 
 export type Transaction = {
   id: string;
   title: string;
-  category: string;
+  category: TransactionCategoryType;
   date: string; // YYYY-MM-DD
   amount: number;
   type: TransactionType;
 };
 
-export type TransactionFormType = {
-  success: boolean;
-  error?: string;
+export type TransactionFormType = BaseFormType & {
   fields?: {
     type?: string;
     title?: string;
@@ -22,3 +21,4 @@ export type TransactionFormType = {
     installments?: string;
   };
 };
+

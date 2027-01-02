@@ -2,7 +2,7 @@
 
 import { useState, useActionState } from 'react';
 import { AlertCircle, ArrowDownRight, ArrowUpRight, CreditCard, Plus } from 'lucide-react';
-import { CATEGORY_OPTIONS } from '../constants';
+import { CATEGORY_OPTIONS } from '@/common/constants/finance';
 import SpecularButton from '@/components/SpecularButton';
 import { Button } from '@/components/ui/button';
 import {
@@ -22,8 +22,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import type { PaymentMethod, TransactionType } from '@/types/transactions';
-import { PAYMENT_OPTIONS } from '../constants';
+import type { PaymentMethodType, TransactionType } from '@/common/types/finance';
+import { PAYMENT_OPTIONS } from '@/common/constants/finance';
 import { sanitizeDecimalInput } from '@/lib/helpers/form.helper';
 import { createTransactionAction } from '../actions';
 import { TransactionFormType } from '../types';
@@ -38,7 +38,7 @@ export const TransactionDialog = () => {
   const [type, setType] = useState<TransactionType>('INCOME');
 
   const [amount, setAmount] = useState('');
-  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('PIX');
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethodType>('PIX');
   const [categories, setCategories] = useState('');
   const [isInstallment, setIsInstallment] = useState(false);
   const [installments, setInstallments] = useState('3');
@@ -105,18 +105,16 @@ export const TransactionDialog = () => {
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent
-          className={`border-zinc-800 bg-zinc-900 text-zinc-50 transition-colors duration-300 sm:max-w-md ${
-            isIncome ? 'border-t-emerald-500/60' : 'border-t-rose-500/60'
-          } border-t-2`}
+          className={`border-zinc-800 bg-zinc-900 text-zinc-50 transition-colors duration-300 sm:max-w-md ${isIncome ? 'border-t-emerald-500/60' : 'border-t-rose-500/60'
+            } border-t-2`}
         >
           <DialogHeader>
             <div className="flex items-center gap-2.5">
               <div
-                className={`flex h-9 w-9 items-center justify-center rounded-lg border transition-colors duration-300 ${
-                  isIncome
-                    ? 'border-emerald-500/30 bg-emerald-500/15 text-emerald-400'
-                    : 'border-rose-500/30 bg-rose-500/15 text-rose-400'
-                }`}
+                className={`flex h-9 w-9 items-center justify-center rounded-lg border transition-colors duration-300 ${isIncome
+                  ? 'border-emerald-500/30 bg-emerald-500/15 text-emerald-400'
+                  : 'border-rose-500/30 bg-rose-500/15 text-rose-400'
+                  }`}
               >
                 {isIncome ? (
                   <ArrowUpRight className="h-5 w-5" />
@@ -150,11 +148,10 @@ export const TransactionDialog = () => {
                 variant="ghost"
                 disabled={pending}
                 onClick={() => setType('EXPENSE')}
-                className={`transition-all duration-200 ${
-                  !isIncome
-                    ? 'bg-rose-500/15 text-rose-300 shadow-[inset_0_0_0_1px_rgba(244,63,94,0.4)] hover:bg-rose-500/20 hover:text-rose-200'
-                    : 'text-zinc-400 hover:bg-zinc-900 hover:text-zinc-200'
-                }`}
+                className={`transition-all duration-200 ${!isIncome
+                  ? 'bg-rose-500/15 text-rose-300 shadow-[inset_0_0_0_1px_rgba(244,63,94,0.4)] hover:bg-rose-500/20 hover:text-rose-200'
+                  : 'text-zinc-400 hover:bg-zinc-900 hover:text-zinc-200'
+                  }`}
               >
                 <ArrowDownRight className="mr-1.5 h-4 w-4" />
                 Saída
@@ -167,11 +164,10 @@ export const TransactionDialog = () => {
                   setType('INCOME');
                   setIsInstallment(false);
                 }}
-                className={`transition-all duration-200 ${
-                  isIncome
-                    ? 'bg-emerald-500/15 text-emerald-300 shadow-[inset_0_0_0_1px_rgba(16,185,129,0.4)] hover:bg-emerald-500/20 hover:text-emerald-200'
-                    : 'text-zinc-400 hover:bg-zinc-900 hover:text-zinc-200'
-                }`}
+                className={`transition-all duration-200 ${isIncome
+                  ? 'bg-emerald-500/15 text-emerald-300 shadow-[inset_0_0_0_1px_rgba(16,185,129,0.4)] hover:bg-emerald-500/20 hover:text-emerald-200'
+                  : 'text-zinc-400 hover:bg-zinc-900 hover:text-zinc-200'
+                  }`}
               >
                 <ArrowUpRight className="mr-1.5 h-4 w-4" />
                 Entrada
@@ -280,8 +276,8 @@ export const TransactionDialog = () => {
                   disabled={pending}
                   items={PAYMENT_OPTIONS}
                   onValueChange={(value) => {
-                    const method = value as PaymentMethod;
-                    setPaymentMethod(value as PaymentMethod);
+                    const method = value as PaymentMethodType;
+                    setPaymentMethod(value as PaymentMethodType);
                     if (method !== 'CREDIT_CARD') setIsInstallment(false);
                   }}
                   value={paymentMethod}
