@@ -8,6 +8,9 @@ model AuthUser {
   image         String?
   twoFactorEnabled Boolean?
   twoFactor AuthTwoFactor?
+
+  transactions Transaction[]
+
   createdAt     TimestamptzJsDate(3)      @default(now()) 
   updatedAt     TimestamptzJsDate(3)      @onCreate(now()) @onUpdate(now())
   sessions      AuthSession[]

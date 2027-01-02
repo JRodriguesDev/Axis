@@ -7,6 +7,9 @@ model AuthUser {
   name          String
   twoFactorEnabled Boolean?
   twoFactor AuthTwoFactor?
+
+  transactions Transaction[]
+
   updatedAt     DateTime      @updatedAt @db.Timestamptz(3)
   accounts      AuthAccount[]
   sessions      AuthSession[]

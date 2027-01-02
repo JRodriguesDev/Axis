@@ -1,0 +1,43 @@
+enum TransactionType {
+  INCOME 
+  EXPENSE
+}
+
+enum PaymentMethod {
+  PIX
+  CASH
+  DEBIT_CARD
+  CREDIT_CARD
+  BANK_TRANSFER
+}
+
+enum TransactionCategory {
+  INCOME     
+  FOOD       
+  BILLS      
+  TRANSPORT  
+  LEISURE    
+  OTHER     
+}
+
+model Transaction {
+  id String @id @default(uuid()) @db.Uuid
+  title String
+  amount Decimal @db.Decimal(10, 2)
+  type  TransactionType
+  category TransactionCategory
+  paymentMethod PaymentMethod
+  date          DateTime @db.Date
+  installmentGroupId String?
+  InstallmentNumer Int?
+  InstallmentTotal Int?
+
+  userId String
+  user AuthUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt  DateTime  @updatedAt @db.Timestamptz(3)
+  expiresAt  DateTime? @db.Timestamptz(3)
+
+  @@index([installmentGroupId])
+  @@map("transactions")
+}

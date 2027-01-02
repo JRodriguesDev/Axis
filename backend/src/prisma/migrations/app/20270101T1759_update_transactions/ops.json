@@ -1,0 +1,352 @@
+[
+  {
+    "id": "dropColumn.transactions.InstallmentNumer",
+    "label": "Drop column \"InstallmentNumer\" from \"transactions\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "InstallmentNumer",
+        "table": "transactions"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"InstallmentNumer\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "transactions",
+          "InstallmentNumer"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"InstallmentNumer\" on \"transactions\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop column \"InstallmentNumer\"",
+        "sql": "ALTER TABLE \"public\".\"transactions\" DROP COLUMN \"InstallmentNumer\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"InstallmentNumer\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "transactions",
+          "InstallmentNumer"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"InstallmentNumer\" on \"transactions\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "dropColumn.transactions.InstallmentTotal",
+    "label": "Drop column \"InstallmentTotal\" from \"transactions\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "InstallmentTotal",
+        "table": "transactions"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"InstallmentTotal\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "transactions",
+          "InstallmentTotal"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"InstallmentTotal\" on \"transactions\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop column \"InstallmentTotal\"",
+        "sql": "ALTER TABLE \"public\".\"transactions\" DROP COLUMN \"InstallmentTotal\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"InstallmentTotal\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "transactions",
+          "InstallmentTotal"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"InstallmentTotal\" on \"transactions\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "column.public.transactions.installmentNumber",
+    "label": "Add column \"installmentNumber\" to \"transactions\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "installmentNumber",
+        "table": "transactions"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"installmentNumber\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "transactions",
+          "installmentNumber"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"installmentNumber\" on \"transactions\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"installmentNumber\"",
+        "sql": "ALTER TABLE \"public\".\"transactions\" ADD COLUMN \"installmentNumber\" int4"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"installmentNumber\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "transactions",
+          "installmentNumber"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"installmentNumber\" on \"transactions\""
+        }
+      },
+      {
+        "description": "verify column \"installmentNumber\" has type \"integer\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "transactions",
+          "installmentNumber",
+          "integer"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.transactions.installmentTotal",
+    "label": "Add column \"installmentTotal\" to \"transactions\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "installmentTotal",
+        "table": "transactions"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"installmentTotal\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "transactions",
+          "installmentTotal"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"installmentTotal\" on \"transactions\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"installmentTotal\"",
+        "sql": "ALTER TABLE \"public\".\"transactions\" ADD COLUMN \"installmentTotal\" int4"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"installmentTotal\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "transactions",
+          "installmentTotal"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"installmentTotal\" on \"transactions\""
+        }
+      },
+      {
+        "description": "verify column \"installmentTotal\" has type \"integer\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "transactions",
+          "installmentTotal",
+          "integer"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.transactions.category",
+    "label": "Add column category to transactions",
+    "summary": "Adds column category to table transactions",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "category",
+        "table": "transactions"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"category\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "transactions",
+          "category"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"category\" on \"transactions\""
+        }
+      },
+      {
+        "description": "ensure table \"transactions\" is empty before adding NOT NULL column without default",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"public\".\"transactions\" LIMIT 1) AS \"result\"",
+        "params": [],
+        "meta": {
+          "requiredColumn": {
+            "table": "transactions",
+            "column": "category",
+            "reason": "newField"
+          }
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"category\"",
+        "sql": "ALTER TABLE \"public\".\"transactions\" ADD COLUMN \"category\" text NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"category\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "transactions",
+          "category"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"category\" on \"transactions\""
+        }
+      },
+      {
+        "description": "verify column \"category\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "transactions",
+          "category",
+          "NO"
+        ]
+      },
+      {
+        "description": "verify column \"category\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "transactions",
+          "category",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "checkConstraint.transactions.transactions_category_check_92989178",
+    "label": "Add check constraint \"transactions_category_check_92989178\" on \"transactions\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "checkConstraint",
+        "name": "transactions_category_check_92989178",
+        "table": "transactions"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"transactions_category_check_92989178\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "transactions_category_check_92989178",
+          "public",
+          "\"public\".\"transactions\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"transactions_category_check_92989178\" on \"transactions\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add check constraint \"transactions_category_check_92989178\"",
+        "sql": "ALTER TABLE \"public\".\"transactions\" ADD CONSTRAINT \"transactions_category_check_92989178\" CHECK (\"category\" IN ('INCOME', 'FOOD', 'BILLS', 'TRANSPORT', 'LEISURE', 'OTHER'))"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify check constraint \"transactions_category_check_92989178\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4)) AS \"result\"",
+        "params": [
+          "transactions_category_check_92989178",
+          "public",
+          "\"public\".\"transactions\"",
+          "c"
+        ]
+      }
+    ]
+  }
+]

@@ -1,6 +1,6 @@
 'use server';
 
-import { UserNameFormType } from './types';
+import { BaseFormType } from '@/common/types/form';
 import { nameSchema } from '@/schemas/profile-schema';
 import { getAuthErrorMessage } from '@/lib/betterAuth/auth-errors';
 import { auth } from '@/lib/betterAuth/auth';
@@ -8,9 +8,9 @@ import { headers } from 'next/headers';
 import { revalidatePath } from 'next/cache';
 
 export const changeUserNameAction = async (
-  _prevState: UserNameFormType,
+  _prevState: BaseFormType,
   form: FormData
-): Promise<UserNameFormType> => {
+): Promise<BaseFormType> => {
   const rawData = {
     name: form.get('name'),
   };

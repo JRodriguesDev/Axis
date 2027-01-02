@@ -28,7 +28,6 @@ const initialState: FormRegisterType = {
 };
 
 const Page = () => {
-  const [state, formAction, pending] = useActionState(registerFormAction, initialState);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfimrPassword] = useState(false);
 
@@ -39,9 +38,14 @@ const Page = () => {
     });
   };
 
-  useEffect(() => {
-    if (state.error) toast.add({ type: 'error', description: state.error });
-  }, [state]);
+  const handleAction = async (_prevState: FormRegisterType, form: FormData): Promise<FormRegisterType> => {
+    const result = await registerFormAction(_prevState, form)
+    if (!result.success && result.error) toast.add({ type: 'error', description: result.error });
+
+    return result
+  }
+
+  const [state, formAction, pending] = useActionState(handleAction, initialState);
 
   return (
     <FadeIn duration={0.5}>

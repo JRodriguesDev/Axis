@@ -1,6 +1,7 @@
 'use server';
 
-import { PasswordFormType, TwoFactorFormType } from './types';
+import { PasswordFormType } from './types';
+import {BaseFormType} from '@/common/types/form'
 import { auth } from '@/lib/betterAuth/auth';
 import {
   changePasswordSchema,
@@ -111,9 +112,9 @@ export const changePasswordAction = async (
 };
 
 export const enableTwoFactorAction = async (
-  prevState: TwoFactorFormType,
+  prevState: BaseFormType,
   form: FormData
-): Promise<TwoFactorFormType> => {
+): Promise<BaseFormType> => {
   const rawData = {
     currentPassword: form.get('password'),
   };
@@ -149,9 +150,9 @@ export const enableTwoFactorAction = async (
 };
 
 export const disableTwoFactorAction = async (
-  prevState: TwoFactorFormType,
+  prevState: BaseFormType,
   form: FormData
-): Promise<TwoFactorFormType> => {
+): Promise<BaseFormType> => {
   const rawData = {
     currentPassword: form.get('password'),
   };
